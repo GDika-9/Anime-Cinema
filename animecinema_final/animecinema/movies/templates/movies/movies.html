@@ -1,0 +1,64 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+{% block title %}All Anime - Anime Cinema{% endblock %}
+
+{% block content %}
+<main class="container py-5">
+  <div class="row">
+
+    <aside class="col-md-3 mb-4">
+      <div class="filter-box p-3">
+        <h5 style="color: #a26fff">Filter</h5>
+        <p><strong>Genre:</strong></p>
+        <ul class="list-unstyled">
+          {% for genre in genres %}
+            <li>
+              <a href="?genre={{ genre }}" class="text-decoration-none {% if selected_genre == genre %}text-warning fw-bold{% else %}text-light{% endif %}">
+                {{ genre }}
+              </a>
+            </li>
+          {% endfor %}
+          {% if selected_genre %}
+            <li class="mt-2"><a href="{% url 'movie_list' %}" class="text-danger text-decoration-none">✕ Clear filter</a></li>
+          {% endif %}
+        </ul>
+        <br>
+        <p><strong>Type:</strong></p>
+        <ul class="list-unstyled">
+          <li>Series</li>
+          <li>Movie</li>
+          <li>OVAs</li>
+        </ul>
+        <br>
+        <p><strong>Status:</strong></p>
+        <ul class="list-unstyled">
+          <li>Ongoing</li>
+          <li>Completed</li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="col-md-9">
+      <h1 class="mb-4">All Anime</h1>
+      <div class="row g-4">
+        {% for anime in anime_list %}
+          <div class="col-md-6 col-lg-4">
+            <a href="{% url 'movie_detail' anime.slug %}" class="text-decoration-none">
+              <div class="card movie-card h-100">
+                <img src="{% static 'movies/images/' %}{{ anime.card_image }}" class="card-img-top" alt="{{ anime.title }} poster" />
+                <div class="card-body">
+                  <h2 class="h5">{{ anime.title }}</h2>
+                  <p class="text-muted mb-0">{{ anime.genre }}</p>
+                </div>
+              </div>
+            </a>
+          </div>
+        {% empty %}
+          <p class="text-muted">No anime found for this filter.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</main>
+{% endblock %}
