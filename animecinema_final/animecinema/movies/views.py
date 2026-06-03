@@ -4,6 +4,7 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import Anime, Comment, Rating, Watchlist
+from django.db import models
 
 
 def home(request):
@@ -15,15 +16,20 @@ GENRES = ['Action', 'Fantasy', 'Sports', 'Drama', 'Horror', 'Psychological', 'Ro
 
 def movie_list(request):
     genre = request.GET.get('genre')
+    query = request.GET.get('q')
     anime_list = Anime.objects.all()
     if genre:
         anime_list = anime_list.filter(genre__icontains=genre)
+    if query:
+        anime_list = anime_list.filter(
+            models.Q(title__icontains=query) | models.Q(genre__icontains=query)
+        )
     return render(request, 'movies/movies.html', {
         'anime_list': anime_list,
         'selected_genre': genre,
         'genres': GENRES,
+        'query': query,
     })
-
 
 def movie_detail(request, slug):
     anime = get_object_or_404(Anime, slug=slug)
@@ -129,3 +135,28 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect('home')
+
+@login_required
+def edit_comment(request, comment_id):
+    comment = get_object_or_404(Comment, id=comment_id, user=request.user)
+    if request.method == 'POST':
+        text = request.POST.get('text', '').strip()
+        if text:
+            comment.text = text
+            comment.save()
+            messages.success(request, 'Comment updated!')
+        else:
+            messages.error(request, 'Comment cannot be empty.')
+    return redirect('movie_detail', slug=comment.anime.slug)
+
+
+@login_required
+def delete_comment(request, comment_id):
+    if request.user.is_staff:
+        comment = get_object_or_404(Comment, id=comment_id)
+    else:
+        comment = get_object_or_404(Comment, id=comment_id, user=request.user)
+    slug = comment.anime.slug
+    comment.delete()
+    messages.success(request, 'Comment deleted.')
+    return redirect('movie_detail', slug=slug)

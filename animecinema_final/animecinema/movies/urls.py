@@ -13,4 +13,6 @@ urlpatterns = [
     path('anime/<slug:slug>/comment/', views.post_comment, name='post_comment'),
     path('anime/<slug:slug>/rate/', views.rate_anime, name='rate_anime'),
     path('anime/<slug:slug>/watchlist/', views.toggle_watchlist, name='toggle_watchlist'),
+    path('comment/<int:comment_id>/edit/', views.edit_comment, name='edit_comment'),
+    path('comment/<int:comment_id>/delete/', views.delete_comment, name='delete_comment'),
 ]

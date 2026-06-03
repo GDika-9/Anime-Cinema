@@ -16,6 +16,10 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainMenu">
+          <form class="d-flex me-3" method="get" action="{% url 'movie_list' %}">
+  <input class="form-control me-2 bg-dark text-light border-secondary" type="search" name="q" placeholder="Search anime..." value="{{ request.GET.q }}">
+  <button class="btn style" type="submit">Search</button>
+</form>
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'movie_list' %}">Series</a></li>

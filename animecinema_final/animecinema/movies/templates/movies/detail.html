@@ -95,17 +95,30 @@
     </div>
   </div>
 
-  <h2 class="h6">User Comments</h2>
-  <ul class="list-group list-group-flush mb-3">
-    {% for comment in comments %}
-      <li class="list-group-item">
-        <strong>{{ comment.user.username }}</strong>: {{ comment.text }}
-        <small class="text-muted ms-2">{{ comment.created_at|date:"M d, Y" }}</small>
-      </li>
-    {% empty %}
-      <li class="list-group-item text-muted">No comments yet. Be the first!</li>
-    {% endfor %}
-  </ul>
+ <h2 class="h6">User Comments</h2>
+<ul class="list-group list-group-flush mb-3">
+  {% for comment in comments %}
+    <li class="list-group-item">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ comment.user.username }}</strong>:
+          <span>{{ comment.text }}</span>
+          <small class="text-muted ms-2">{{ comment.created_at|date:"M d, Y" }}</small>
+        </div>
+        <div class="d-flex gap-2">
+          {% if user == comment.user or user.is_staff %}
+            <form method="post" action="{% url 'delete_comment' comment.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">No comments yet. Be the first!</li>
+  {% endfor %}
+</ul>
 
   <h3 class="h6">Add New Comment</h3>
   {% if user.is_authenticated %}
@@ -123,6 +136,5 @@
     <p class="text-muted"><a href="{% url 'login' %}">Login</a> to leave a comment.</p>
     <a href="{% url 'movie_list' %}" class="btn btn-outline-light">Back to Movies</a>
   {% endif %}
-
 </main>
 {% endblock %}

@@ -53,9 +53,9 @@
               </div>
             </a>
           </div>
-        {% empty %}
-          <p class="text-muted">No anime found for this filter.</p>
-        {% endfor %}
+          {% empty %}
+            <p class="text-muted">No anime found{% if query %} for "{{ query }}"{% endif %}.</p>
+          {% endfor %}
       </div>
     </div>
 
