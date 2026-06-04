@@ -1,8 +1,3 @@
-"""
-Run this once after migrating to populate the database with all 9 anime.
-
-    python seed_data.py
-"""
 import os
 import django
 
@@ -58,7 +53,6 @@ anime_data = [
         'episodes': 47,
         'year': 2020,
         'rating': 8.0,
-        # No local image — using Solo Leveling card as placeholder; replace if you have it
         'card_image': 'jjk poster.webp',
         'poster_image': 'jjk poster.webp',
         'description': "A boy swallows a cursed talisman — the finger of a demon — and becomes cursed himself. He enters a shaman's school to locate the demon's other body parts and exorcise himself.",
@@ -102,7 +96,7 @@ anime_data = [
         'poster_image': 'sailor moon.webp',
         'description': 'The magical action-adventures of a teenage girl who learns of her destiny as the legendary warrior Sailor Moon and must band together with the other Sailor Scouts to defend the Earth and Galaxy.',
         'gallery_urls': 'https://i.pinimg.com/originals/6d/81/71/6d8171a014d12eea134194119ebd33cf.jpg,https://static.wikia.nocookie.net/disneythehunchbackofnotredame/images/b/bf/Mamoru.jpg/revision/latest?cb=20200407000908,https://64.media.tumblr.com/707c81cae4069754385b8be4feddb169/ee48a534fcf24ef9-93/s1280x1920/fe6c5c1280364e075502cfb4cf18e6ee3561cf94.jpg,https://www.animefeminist.com/wp-content/uploads/2018/08/sailorsaturn.jpg,https://i.redd.it/wpgqtmj8p8z41.png,https://media1.giphy.com/media/14t91QH2dEv9sI/giphy.gif',
-        'cast_urls': 'https://preview.redd.it/kotono-mitsuishi-is-retiring-from-the-role-of-usagi-tsukino-v0-3hd520kd2zjb1.jpg?width=640&crop=smart&auto=webp&s=83bc78570affe2d42a72f35b2ac963c9e717edce,https://www.nishimura.com/sites/default/files/people/img/t_furuya_tmb.jpg,https://i.fod.fujitv.co.jp/imf/synth/w=540,h=540,a=0,u=0,f=webp:auto/img/person/W93-1981.jpg,https://www.animenewsnetwork.com/images/encyc/P528-1117408522.1767647269.jpg,https://static.tvtropes.org/pmwiki/pub/images/rica_fukami.jpg',
+        'cast_urls': 'https://preview.redd.it/kotono-mitsuishi-is-retiring-from-the-role-of-usagi-tsukino-v0-3hd520kd2zjb1.jpg?width=640&crop=smart&auto=webp&s=83bc78570affe2d42a72f35b2ac963c9e717edce,https://static.wikia.nocookie.net/enmanga/images/7/7a/Furuya_Toru.jpg/revision/latest/thumbnail/width/360/height/450?cb=20191021174020,https://image.tmdb.org/t/p/w500/42Au1FT7mGOghHcrlX8g44v6dTG.jpg,https://www.animenewsnetwork.com/images/encyc/P528-1117408522.1767647269.jpg,https://static.tvtropes.org/pmwiki/pub/images/rica_fukami.jpg',
     },
     {
         'title': 'Solo Leveling',
@@ -127,7 +121,7 @@ anime_data = [
         'card_image': '1tokyoghoul.webp',
         'poster_image': 'tokyo ghoul poster.webp',
         'description': 'A Tokyo college student is attacked by a ghoul, a superpowered human who feeds on human flesh. He survives, but has become part ghoul and becomes a fugitive on the run.',
-        'gallery_urls': 'https://cdn.wallpapersafari.com/14/83/Va6jSs.jpg,https://animehunch.com/wp-content/uploads/2020/09/Rize-Kamishiro-Tokyo-Ghoul-e1600779777348.jpg,https://cdn.rafled.com/anime-icons/images/86bfb7e713fe6d589a17796680858474beae88e84475d7cd0fdd7b023ea2d00e.jpg,https://i.pinimg.com/originals/c6/25/04/c625040e989b5f76fec0e4d7a3d9a9d1.jpg,https://images.saymedia-content.com/.image/c_limit,cs_srgb,fl_progressive,q_auto:eco,w_700/MTgzOTM4OTAzMDM5MDkyNjIx/eto-yoshimuras-complexity-the-one-eyed-owl-tokyo-ghoul-characters-explained.jpg,https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNTFyNGFmNzU5anZ2MDM1ZHJrZ3l5bTh0NHpkdTZ0d3UyMWE5d252ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/mKAc6ZZqeE4Ao/giphy.gif',
+        'gallery_urls': 'https://cdn.wallpapersafari.com/14/83/Va6jSs.jpg,https://animehunch.com/wp-content/uploads/2020/09/Rize-Kamishiro-Tokyo-Ghoul-e1600779777348.jpg,https://cdn.rafled.com/anime-icons/images/86bfb7e713fe6d589a17796680858474beae88e84475d7cd0fdd7b023ea2d00e.jpg,https://i.pinimg.com/originals/c6/25/04/c625040e989b5f76fec0e4d7a3d9a9d1.jpg,https://i.redd.it/6ewtlq6mexwe1.jpeg,https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExNTFyNGFmNzU5anZ2MDM1ZHJrZ3l5bTh0NHpkdTZ0d3UyMWE5d252ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/mKAc6ZZqeE4Ao/giphy.gif',
         'cast_urls': 'https://static.wikia.nocookie.net/ensemble-stars/images/b/b8/Natsuki_Hanae_Profile.png/revision/latest/scale-to-width-down/268?cb=20250709213049,https://m.media-amazon.com/images/M/MV5BNjRmMWJmMTAtNDRmOS00Y2Y1LWIwM2EtYTgxNGYxM2ZjZDBlXkEyXkFqcGc@.jpg,https://static.jojowiki.com/images/thumb/1/1d/latest/20240107120942/Mamoru_Miyano_Infobox.png/400px-Mamoru_Miyano_Infobox.png,https://m.media-amazon.com/images/M/MV5BNTUyYmI3YjYtN2QxMy00NzMzLThkY2EtMDY1NWRkNzZkMTA5XkEyXkFqcGc@.jpg,https://m.media-amazon.com/images/M/MV5BNjNhZDA4OTMtOGVlYi00MDA5LWI5N2EtYzhhODU1OTRhNWE0XkEyXkFqcGc@.jpg',
     },
 ]

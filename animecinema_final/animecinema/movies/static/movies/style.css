@@ -93,7 +93,6 @@ body {
   transition: color 0.2s;
 }
 
-
 .star-rating input:checked ~ label {
   color: gold;
 }
@@ -122,6 +121,7 @@ body {
   min-height: 320px;
   object-fit: cover;
 }
+
 .gif {
   height: 150px;
   width: 150px
@@ -148,8 +148,6 @@ body {
   border-color:#5610da;
   color:#f3f4f6;
 }
-
-
 
 .btnstyle{
   background-color:#2a9bfe;
@@ -188,7 +186,6 @@ body {
   object-fit: cover;
   border-radius: 5px;
 }
-
 
 .upcoming-text p {
   font-size: 0.95rem;
